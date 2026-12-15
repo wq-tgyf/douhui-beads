@@ -1,0 +1,27 @@
+# Local photos, generated images and exports
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+!docs/preview.png
+*.gif
+*.webp
+*.heic
+*.avif
+*.bmp
+*.pdf
+*.csv
+*.zip
+outputs/
+work/
+private/
+
+# Local settings and credentials
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
