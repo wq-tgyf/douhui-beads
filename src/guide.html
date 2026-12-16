@@ -1,0 +1,44 @@
+
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="gTop row">
+  <button class="border" id="guideClose" data-icon="close" aria-label="退出专注拼豆"></button>
+  <h2 id="guideTitle">专注拼豆</h2><div class="grow" id="guideLabel"></div>
+  <button id="keepAwake" title="保持屏幕常亮">常亮</button>
+  <button id="fullGuide" data-icon="fit" title="切换全屏"></button>
+  <button id="toggleTime" class="border"><span id="clockText">00:00</span><span id="runText">暂停</span></button>
+ </div>
+ <div id="guideBody">
+  <section class="gStage">
+    <canvas id="gCanvas" aria-label="逐格跟拼图纸"></canvas>
+    <div class="gNav row">
+      <button id="gMinus" data-icon="minus" aria-label="缩小"></button>
+      <button id="gFit">全板</button><button id="gPlus" data-icon="plus" aria-label="放大"></button>
+      <button id="gJump">定位下一颗</button>
+    </div>
+  </section>
+  <div class="gSide">
+   <div class="row sp"><h2>整图进度</h2><strong id="gPercent"></strong></div>
+   <div class="track"><div id="gProgress"></div></div>
+   <div class="row sp"><span id="gStats"></span><button id="gReset" class="subbtn">重置进度</button></div>
+   <div class="row sp filterLine">
+    <select id="gBoard" aria-label="跟拼底板"></select>
+    <select id="gColor" aria-label="跟拼色号"></select>
+   </div>
+   <div class="gCard">
+    <div id="gDot"></div>
+    <div class="grow"><b id="gWhere"></b><small id="gLeft"></small></div>
+    <button id="gUndo" data-icon="undo" aria-label="撤销标记"></button>
+   </div>
+   <small id="gHelp">点格子切换完成标记，拖动画布，双指缩放。选定色号后只标记该色。</small>
+   <div id="gPalette"></div>
+   <div class="gActions">
+    <button id="gRow" class="border">完成本行</button>
+    <button id="gDone" class="accent">完成这一颗</button>
+   </div>
+  </div>
+ </div>
+</dialog>
+<dialog id="savePhoto"><div class="row sp"><h2>保存到手机</h2><button data-dismiss data-icon="close" aria-label="关闭图片"></button></div>
+<p class="minor">长按下方图片保存，或使用底部下载按钮。内置浏览器若拦截下载，可用系统浏览器打开豆绘。</p>
+<img id="phoneImage" alt="导出的拼豆图片">
+<div class="row sp"><button id="sharePhoto" class="border">系统分享</button><button id="getPhoto" class="accent" data-icon="download">下载图片</button></div></dialog>

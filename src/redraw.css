@@ -1,0 +1,279 @@
+#openRedraw {
+  width: 100%;
+  justify-content: flex-start;
+  color: #a23a20;
+  background: #fff0e4;
+  border: 1px solid #ffdcc6;
+  padding: 10px 12px;
+}
+#openRedraw:hover {
+  background: #ffe4d2;
+}
+#openRedraw span {
+  margin-left: auto;
+  color: #965035;
+  font-size: 12px;
+  font-weight: 500;
+}
+#redraw {
+  width: min(1000px, 95vw);
+  max-width: 95vw;
+  max-height: 94dvh;
+  padding: 0;
+  line-height: 1.5;
+  background: #fff;
+  overscroll-behavior: contain;
+}
+#redraw[open] {
+  display: flex;
+  flex-direction: column;
+}
+.aiHead,
+.aiFoot {
+  padding: 15px 22px;
+  flex-shrink: 0;
+}
+.aiHead {
+  border-bottom: 1px solid var(--line);
+}
+.aiHead h2 {
+  font-size: 19px;
+  display: inline-block;
+  margin-right: 12px;
+}
+#aiMode {
+  color: #177362;
+  background: #ebf7f1;
+  border-radius: 12px;
+  padding: 4px 9px;
+}
+.aiFoot {
+  border-top: 1px solid var(--line);
+}
+.aiBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 315px;
+  overflow: auto;
+  min-height: 0;
+}
+.aiGallery {
+  padding: 22px;
+  background: #f8f8f8;
+  min-width: 0;
+}
+#aiCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#aiCompare figure {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 1/1.14;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: white;
+}
+#aiCompare figcaption {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-size: 12px;
+  z-index: 1;
+  color: #555967;
+  font-weight: 600;
+}
+#aiCompare canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 36px);
+  object-fit: contain;
+}
+#aiCompare canvas.ready {
+  background: repeating-conic-gradient(#f4f4f5 0% 25%, white 0% 50%) 0 0/18px 18px;
+}
+#aiCompare span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 10px;
+}
+.aiSwitch {
+  margin: 14px 0 9px;
+  flex-wrap: wrap;
+}
+.aiSwitch button {
+  font-size: 12px;
+}
+.aiSwitch .tabs button {
+  padding: 6px 10px;
+}
+.aiPanel {
+  padding: 20px;
+}
+.aiStyles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 11px 0;
+}
+.aiStyles button {
+  border: 1px solid var(--line);
+  flex-direction: column;
+  padding: 10px 0;
+  font-size: 12px;
+}
+.aiStyles button.on {
+  border-color: #fa9278;
+}
+.aiStyles svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.55;
+}
+.aiLocal {
+  margin: 12px 0 16px;
+}
+.aiLocal button,
+#aiRun,
+#aiStop {
+  width: 100%;
+  margin: 5px auto;
+  padding: 10px 8px;
+  font-size: 13px;
+}
+.aiLocal summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #656775;
+  margin: 8px 0;
+}
+#aiPrompt {
+  width: 100%;
+  resize: vertical;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+.aiRemote {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+#aiPolicy {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+#aiConsentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+#aiRun {
+  background: #233934;
+  color: white;
+}
+#aiRun:disabled {
+  opacity: 1;
+  background: #eeeef0;
+  color: #878992;
+}
+#aiStop {
+  color: #b13218;
+}
+#aiOptions {
+  padding: 12px 14px;
+  background: white;
+  border-radius: 12px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+}
+.aiGridSettings {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+#aiStats {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: bold;
+  flex-wrap: wrap;
+}
+#aiWarning {
+  color: #975533;
+}
+#aiStatus {
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+#aiStatus[data-tone='error'] {
+  color: #b04022;
+}
+#aiStatus[data-tone='ok'] {
+  color: var(--sea);
+}
+#aiStatus[data-tone='busy'] {
+  color: #975533;
+}
+@media (max-width: 800px) {
+  #redraw {
+    width: 100vw;
+    max-width: none;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .aiBody {
+    display: block;
+  }
+  .aiGallery,
+  .aiPanel {
+    padding: 14px;
+  }
+  .aiHead,
+  .aiFoot {
+    padding: 12px 14px;
+  }
+  .aiFoot {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .aiFoot button {
+    flex: 1;
+    padding: 9px 6px;
+  }
+  #aiStatus {
+    max-width: none;
+  }
+  #aiCompare {
+    gap: 8px;
+  }
+  .aiSwitch {
+    gap: 6px;
+  }
+  .aiSwitch button {
+    padding: 7px 8px;
+  }
+  .aiGridSettings select {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .aiGallery {
+    border-bottom: 1px solid var(--line);
+  }
+}

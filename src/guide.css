@@ -1,0 +1,430 @@
+/* Bead work mode */
+#startGuide {
+  background: #176f5e;
+  color: white;
+  font-weight: 650;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+#startGuide:hover {
+  background: #125848;
+}
+#startGuide svg {
+  width: 17px;
+  height: 17px;
+}
+.boardControls {
+  flex-wrap: nowrap;
+  margin-left: auto;
+}
+#board {
+  max-width: 140px;
+}
+#guide[open] {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f6f5f2;
+  line-height: 1.4;
+  overscroll-behavior: contain;
+}
+.gTop {
+  background: white;
+  min-height: 68px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.gTop h2 {
+  white-space: nowrap;
+  font-size: 18px;
+}
+#clockText {
+  font-variant-numeric: tabular-nums;
+}
+#guideLabel {
+  font-size: 13px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#guideBody {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.gStage {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  background: radial-gradient(#cbc9c4 0.7px, transparent 1px) 0 0 / 19px 19px;
+}
+#gCanvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 62px);
+  inset: 0;
+  cursor: crosshair;
+}
+.gSide {
+  background: #fff;
+  padding: 23px 18px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  min-height: 0;
+  overflow: auto;
+}
+.gSide .track {
+  height: 7px;
+  margin: 13px 0 7px;
+  flex-shrink: 0;
+}
+.gSide .track div {
+  transition: width 0.18s;
+}
+#gPercent {
+  color: #176f5e;
+  font-size: 21px;
+}
+#gStats {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.gNav {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  gap: 3px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 5px;
+  box-shadow: 0 4px 14px #2419030c;
+}
+#gJump {
+  color: #ec5932;
+}
+.gCard {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #faf5ec;
+  border-radius: 15px;
+  padding: 14px 10px 14px 14px;
+  margin-bottom: 14px;
+}
+#gWhere {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+#gDot {
+  width: 38px;
+  height: 38px;
+  box-shadow: inset 0 0 0 1px #0001;
+  border-radius: 12px;
+}
+#gHelp {
+  display: block;
+  line-height: 1.65;
+}
+#gPalette {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 12px 0;
+  min-height: 65px;
+}
+#gPalette button {
+  display: flex;
+  width: 100%;
+  gap: 9px;
+  justify-content: flex-start;
+}
+#gPalette button small {
+  margin-left: auto;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+#gPalette i {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #0001;
+  border-radius: 7px;
+}
+.filterLine {
+  margin: 18px 0 12px;
+}
+.filterLine select {
+  min-width: 0;
+  flex: 1;
+  max-width: 50%;
+}
+.gActions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 9px;
+}
+.gActions button {
+  padding: 13px 9px;
+}
+#savePhoto {
+  max-width: min(530px, 94vw);
+}
+#phoneImage {
+  display: block;
+  max-width: 100%;
+  max-height: 56dvh;
+  object-fit: contain;
+  margin: 10px auto;
+}
+#menu {
+  max-height: calc(100dvh - 95px);
+  overflow: auto;
+}
+#plateSize {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+#camera {
+  display: none;
+}
+#editorReadout {
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  transform: translateX(-50%);
+  background: #272b36;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  z-index: 2;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@media (min-width: 946px) and (max-width: 1300px) {
+  .bar .tabs button {
+    padding: 8px 7px;
+  }
+  .bar .tabs svg {
+    display: none;
+  }
+  #board {
+    max-width: 111px;
+  }
+  #startGuide {
+    padding: 9px 10px;
+  }
+  #startGuide svg {
+    display: none;
+  }
+}
+@media (max-width: 945px) {
+  #camera {
+    display: inline-flex;
+  }
+  #left .drop {
+    margin: 10px 0;
+  }
+  #startGuide {
+    padding: 8px 10px;
+    min-height: 34px;
+  }
+  #startGuide svg {
+    display: none;
+  }
+  .gTop {
+    gap: 7px;
+    padding: 8px 12px;
+    min-height: 54px;
+  }
+  #guideBody {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(120px, 1fr) auto;
+  }
+  #guideLabel,
+  #gHelp,
+  #gPalette {
+    display: none;
+  }
+  #guideTitle {
+    font-size: 16px;
+    flex: 1;
+  }
+  .gSide {
+    padding: 11px 15px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .gSide > div {
+    grid-column: 1/-1;
+  }
+  .gSide > div:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .gSide > div:first-child h2,
+  #gPercent {
+    font-size: 14px;
+  }
+  .gSide > div:nth-child(3) {
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  #gStats {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #gReset {
+    padding: 2px;
+    font-size: 11px;
+  }
+  .gSide .track,
+  .filterLine,
+  .gCard {
+    margin: 0;
+  }
+  .gCard {
+    padding: 8px 11px;
+    gap: 9px;
+  }
+  #gDot {
+    width: 32px;
+    height: 32px;
+  }
+  #gWhere {
+    font-size: 14px;
+    margin: 0;
+  }
+  .gActions button {
+    padding: 11px 6px;
+  }
+  .gNav {
+    bottom: 7px;
+  }
+  .gNav button {
+    padding: 7px 10px;
+  }
+  #gCanvas {
+    height: calc(100% - 52px);
+  }
+  #toggleTime {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .gTop button {
+    padding: 7px;
+  }
+}
+@media (max-width: 470px) {
+  .studio > .bar {
+    position: relative;
+    gap: 5px;
+    padding: 7px;
+  }
+  .studio > .bar .tabs {
+    min-width: 0;
+    gap: 0;
+  }
+  .bar .tabs button {
+    font-size: 12px;
+    min-width: 0;
+    padding: 7px 5px;
+  }
+  #board {
+    max-width: 84px;
+    padding: 7px 2px;
+    font-size: 11px;
+  }
+  #startGuide {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .boardControls {
+    gap: 4px;
+  }
+  .gSide {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 385px) {
+  #board:disabled {
+    display: none;
+  }
+  .studio > .bar {
+    flex-wrap: wrap;
+  }
+  .studio > .bar .tabs {
+    min-width: 158px;
+  }
+  .bar .tabs button {
+    font-size: 11px;
+  }
+  #board {
+    max-width: 69px;
+  }
+  #keepAwake {
+    font-size: 12px;
+  }
+  .gTop {
+    gap: 3px;
+    padding-inline: 7px;
+  }
+  .gSide > div:first-child {
+    gap: 5px;
+  }
+  #gReset {
+    white-space: normal;
+  }
+}
+@media (max-height: 545px) and (orientation: landscape) {
+  #guideBody {
+    grid-template-columns: 1fr 255px;
+    grid-template-rows: 1fr;
+  }
+  .gSide {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+  }
+  .gSide > div:first-child,
+  .gSide > div:nth-child(3) {
+    justify-content: space-between;
+  }
+  .gTop {
+    min-height: 46px;
+    padding-block: 4px;
+  }
+  .gSide .track {
+    min-height: 6px;
+  }
+  .gActions {
+    gap: 3px;
+  }
+  .gActions button {
+    font-size: 12px;
+  }
+}

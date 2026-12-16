@@ -20,6 +20,9 @@ private/
 .env.*
 *.key
 *.pem
+*.local
+*.log
+*.env
 node_modules/
 .DS_Store
 Thumbs.db

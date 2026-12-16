@@ -1,0 +1,50 @@
+<dialog id="redraw" aria-labelledby="aiHeading">
+<div class="aiHead row sp">
+ <div><h2 id="aiHeading">AI 重绘</h2><small id="aiMode">本地导入</small></div>
+ <button id="aiExit" data-icon="close" title="返回工作台"></button>
+</div>
+<div class="aiBody">
+ <section class="aiGallery">
+  <div id="aiCompare">
+   <figure><figcaption id="aiBeforeLabel">参考照片</figcaption><canvas id="aiBefore"></canvas><span id="aiEmpty">选择一张清晰的照片</span></figure>
+   <figure><figcaption id="aiAfterLabel">重绘结果</figcaption><canvas id="aiAfter"></canvas><span id="aiWaiting">生成或导入后，在这里对比</span></figure>
+  </div>
+  <div class="row sp aiSwitch">
+   <div class="row"><button class="border" id="aiSelect" data-icon="upload">选择照片</button><button id="aiUse" class="border">用当前取景</button></div>
+   <div class="tabs" id="aiViews" hidden><button class="on">重绘图</button><button>拼豆</button></div>
+  </div>
+  <input type="file" id="aiInput" accept="image/png,image/jpeg,image/webp" hidden>
+  <input type="file" id="aiImport" accept="image/png,image/jpeg,image/webp" hidden>
+  <div id="aiSourceNote" class="minor"></div>
+  <div id="aiOptions" hidden>
+    <div class="row sp aiGridSettings">
+     <label>长边 <select id="aiSide"><option>29</option><option>52</option><option>104</option><option>156</option></select> 格</label>
+     <label>限色 <select id="aiCap"><option>8</option><option>12</option><option>16</option><option>20</option><option>24</option><option>32</option><option>48</option></select></label>
+     <label class="row"><input type="checkbox" id="aiCut">清理底色</label>
+    </div>
+    <div class="row sp" id="aiStats"></div>
+    <div class="minor" id="aiWarning"></div>
+  </div>
+ </section>
+ <section class="aiPanel">
+  <b>选择风格</b>
+  <div class="aiStyles" id="aiStyles"></div>
+  <div class="aiLocal">
+   <button id="aiBring" data-icon="folder" class="border">导入已重绘的图片</button>
+   <details id="aiDetails"><summary>查看和复制提示词</summary>
+   <textarea id="aiPrompt" readonly rows="5" aria-label="风格提示词"></textarea>
+   <button class="border" id="aiCopy">复制提示词</button></details>
+  </div>
+  <div class="aiRemote">
+   <b>云端生成</b>
+   <p class="minor" id="aiPolicy"></p>
+   <label id="aiConsentRow" hidden><input type="checkbox" id="aiConsent"><span>我有权使用这张照片，同意发送预览中的一张参考图到 OpenAI 并按 API 计费。</span></label>
+   <button id="aiRun" disabled>生成一张</button>
+   <button id="aiStop" hidden>停止等待</button>
+  </div>
+ </section>
+</div>
+<div class="aiFoot row sp"><div role="status" id="aiStatus" class="minor"></div><div class="row">
+<button id="aiSave" disabled class="border" data-icon="download">保存重绘图</button>
+<button id="aiApply" class="accent" disabled>应用到图纸</button></div></div>
+</dialog>
